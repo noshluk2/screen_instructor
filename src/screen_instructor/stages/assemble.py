@@ -185,9 +185,10 @@ def _assemble(context: StageContext) -> dict[str, Any]:
     final_lecture = context.run_paths.final_lecture_path
     final_lecture.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg_bin = context.config["pipeline"]["ffmpeg_bin"]
+    ffprobe_bin = context.config["pipeline"]["ffprobe_bin"]
     audio_strategy, audio_path, notes = _select_audio_strategy(context, manifest.has_audio)
-    source_duration = _media_duration(ffmpeg_bin, source_video) or manifest.duration_sec
-    generated_audio_duration = _media_duration(ffmpeg_bin, audio_path) if audio_strategy == "generated_narration" and audio_path else 0.0
+    source_duration = _media_duration(ffprobe_bin, source_video) or manifest.duration_sec
+    generated_audio_duration = _media_duration(ffprobe_bin, audio_path) if audio_strategy == "generated_narration" and audio_path else 0.0
 
     command, alignment = _render_command(
         ffmpeg_bin,
