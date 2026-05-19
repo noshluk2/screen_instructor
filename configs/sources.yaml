@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "input_root": "data/inputs",
+    "video_dir": "data/inputs/videos",
+    "workspace_dir": "data/inputs/workspaces",
+    "terminal_log_dir": "data/inputs/terminal_logs",
+    "rosbag_dir": "data/inputs/rosbags",
+    "course_outline_dir": "data/inputs/course_outlines",
+    "voice_ref_dir": "data/inputs/voice_refs",
+    "exclude_dirs": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "build",
+      "install",
+      "log",
+      "node_modules"
+    ],
+    "code_extensions": [
+      ".py",
+      ".cpp",
+      ".hpp",
+      ".c",
+      ".h",
+      ".cc",
+      ".launch.py",
+      ".yaml",
+      ".yml",
+      ".xml",
+      ".xacro",
+      ".urdf",
+      ".sdf",
+      ".world"
+    ],
+    "max_file_bytes": 200000
+  },
+  "ros": {
+    "ros2_bin": "ros2",
+    "enable_live_snapshots": false,
+    "bag_info_timeout_seconds": 20
+  }
+}

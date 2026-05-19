@@ -1,0 +1,14 @@
+{
+  "segmentation": {
+    "min_segment_seconds": 8.0,
+    "max_segment_seconds": 45.0,
+    "fallback_segment_seconds": 20.0
+  },
+  "sampling": {
+    "sparse_interval_seconds": 5.0,
+    "dense_interval_seconds": 1.0,
+    "burst_interval_seconds": 0.5,
+    "max_frames_per_segment": 12,
+    "clip_window_seconds": 3.0
+  }
+}

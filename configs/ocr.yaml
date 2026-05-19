@@ -1,0 +1,9 @@
+{
+  "ocr": {
+    "enabled_regions": ["editor", "terminal", "tabs", "sidebar"],
+    "high_value_regions": ["editor", "terminal"],
+    "run_verifier_on_low_confidence": true,
+    "verifier_min_confidence": 0.7,
+    "max_crops_per_frame": 5
+  }
+}

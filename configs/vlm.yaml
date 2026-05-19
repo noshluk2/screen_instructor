@@ -1,0 +1,19 @@
+{
+  "models": {
+    "ollama_host": "http://127.0.0.1:11434",
+    "vision_model": "qwen2.5vl:7b",
+    "text_model": "qwen3:14b",
+    "embedding_model": "nomic-embed-text",
+    "hf_embedding_model": "BAAI/bge-small-en-v1.5"
+  },
+  "generation": {
+    "enable_vlm_enrichment": true,
+    "enable_text_rewrite": false,
+    "event_enrichment_limit": 8,
+    "max_context_events": 8
+  },
+  "prompts": {
+    "frame_analysis": "Return compact JSON describing what is visible, what changed, and what a beginner should notice.",
+    "text_rewrite": "Rewrite the provided grounded event notes into a clear beginner-friendly tutorial section."
+  }
+}

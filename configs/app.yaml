@@ -1,0 +1,33 @@
+{
+  "project": {
+    "name": "screen_instructor",
+    "workspace_dir": "workspace",
+    "runs_dir": "workspace/runs",
+    "database_path": "workspace/screen_instructor.sqlite3"
+  },
+  "pipeline": {
+    "allow_partial": true,
+    "ffmpeg_bin": "ffmpeg",
+    "ffprobe_bin": "ffprobe",
+    "default_run_prefix": "run",
+    "stage_order": [
+      "ingest",
+      "segment",
+      "sample",
+      "regions",
+      "ocr",
+      "classify",
+      "changes",
+      "events",
+      "timeline",
+      "concepts",
+      "plan",
+      "script",
+      "graph",
+      "write",
+      "voice",
+      "assemble",
+      "evaluate"
+    ]
+  }
+}

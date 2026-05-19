@@ -1,0 +1,17 @@
+{
+  "voice": {
+    "provider": "qwen3_local",
+    "python_bin": "voice_cloning/qwen3_tts_local/.venv/bin/python",
+    "project_dir": "voice_cloning/qwen3_tts_local",
+    "model_dir": "voice_cloning/qwen3_tts_local/models/Qwen3-TTS-12Hz-0.6B-Base",
+    "tokenizer_dir": "voice_cloning/qwen3_tts_local/models/Qwen3-TTS-Tokenizer-12Hz",
+    "default_ref_audio": "voice_cloning/qwen3_tts_local/refs/luqman_dataset_20s.wav",
+    "default_ref_text": "voice_cloning/qwen3_tts_local/refs/luqman_dataset_20s.txt",
+    "language": "English",
+    "sample_rate": 24000,
+    "max_chunk_chars": 850,
+    "offline": true,
+    "require_explicit_reference": true,
+    "flash_attention_optional": true
+  }
+}
