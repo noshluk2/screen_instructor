@@ -24,6 +24,7 @@ from screen_instructor.schemas import (
     LectureSegment,
     TeachingNote,
     ScriptChunk,
+    LectureEditBlock,
 )
 
 
@@ -97,6 +98,17 @@ def load_teaching_notes(path: Path) -> list[TeachingNote]:
 
 def load_script_chunks(path: Path) -> list[ScriptChunk]:
     return [ScriptChunk(**item) for item in read_jsonl(path)]
+
+
+def load_lecture_edit_plan(path: Path) -> list[LectureEditBlock]:
+    payload = read_json(path)
+    if isinstance(payload, dict):
+        blocks = payload.get("blocks", [])
+    else:
+        blocks = payload
+    if not isinstance(blocks, list):
+        return []
+    return [LectureEditBlock(**item) for item in blocks if isinstance(item, dict)]
 
 
 

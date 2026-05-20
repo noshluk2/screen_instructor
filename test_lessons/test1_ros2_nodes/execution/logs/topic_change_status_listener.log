@@ -1,0 +1,11 @@
+[INFO] [1779259460.666971351] [status_listener]: status_listener subscribing String on /lesson/temperature_status
+[INFO] [1779259464.157564301] [status_listener]: heard status #1 on /lesson/temperature_status: scaled temperature: 20
+[INFO] [1779259464.655430435] [status_listener]: heard status #2 on /lesson/temperature_status: scaled temperature: 40
+[INFO] [1779259465.155565242] [status_listener]: heard status #3 on /lesson/temperature_status: scaled temperature: 60
+[INFO] [1779259465.656683476] [status_listener]: heard status #4 on /lesson/temperature_status: scaled temperature: 80
+[INFO] [1779259466.155335762] [status_listener]: heard status #5 on /lesson/temperature_status: scaled temperature: 100
+[INFO] [1779259466.655390670] [status_listener]: heard status #6 on /lesson/temperature_status: scaled temperature: 120
+[INFO] [1779259467.155957944] [status_listener]: heard status #7 on /lesson/temperature_status: scaled temperature: 140
+[INFO] [1779259467.655325326] [status_listener]: heard status #8 on /lesson/temperature_status: scaled temperature: 160
+[INFO] [1779259468.156098865] [status_listener]: heard status #9 on /lesson/temperature_status: scaled temperature: 180
+[INFO] [1779259468.655384903] [status_listener]: heard status #10 on /lesson/temperature_status: scaled temperature: 200

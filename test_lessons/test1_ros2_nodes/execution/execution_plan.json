@@ -1,0 +1,40 @@
+{
+  "lesson_id": "test1_ros2_nodes",
+  "record_video": false,
+  "steps": [
+    {
+      "id": "build_workspace",
+      "command": "./scripts/build_workspace.sh",
+      "expected_logs": ["execution/logs/build.log"],
+      "teaches": ["workspace", "package"]
+    },
+    {
+      "id": "run_default_topics",
+      "command": "./scripts/run_smoke_test.sh",
+      "expected_logs": [
+        "execution/logs/default_counter_publisher.log",
+        "execution/logs/default_number_transformer.log",
+        "execution/logs/default_status_announcer.log",
+        "execution/logs/default_status_listener.log"
+      ],
+      "teaches": ["nodes", "topics", "messages"]
+    },
+    {
+      "id": "run_changed_topics",
+      "command": "./scripts/run_topic_change_demo.sh",
+      "expected_logs": [
+        "execution/logs/topic_change_counter_publisher.log",
+        "execution/logs/topic_change_number_transformer.log",
+        "execution/logs/topic_change_status_announcer.log",
+        "execution/logs/topic_change_status_listener.log"
+      ],
+      "teaches": ["topics", "messages"]
+    }
+  ],
+  "recording_ready_when": [
+    "All scripts exit with status 0.",
+    "execution/history.jsonl contains build and both demo runs.",
+    "Logs show messages flowing through both default and changed topic names."
+  ]
+}
+

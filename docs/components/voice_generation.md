@@ -127,7 +127,7 @@ Pronunciation errors:
 
 ## Pipeline Voice Preparation
 
-The pipeline now writes `audio/narration_manifest.json` from the `voice` stage. That manifest contains per-section text files, reference-voice checks, pronunciation replacements, and the exact generation command for the run. A full pipeline run creates it automatically; for an existing run you can refresh it with:
+The pipeline now writes `audio/narration_manifest.json` from the `voice` stage. When `timeline/lecture_edit_plan.json` exists, the manifest is block-oriented: every edit block maps to `audio/blocks/block_*.txt` and, after synthesis, `audio/blocks/block_*.wav`. A full pipeline run creates the manifest automatically; for an existing run you can refresh it with:
 
 ```bash
 screen-instructor voice \
@@ -136,7 +136,7 @@ screen-instructor voice \
   --voice-ref-text data/inputs/voice_refs/my_voice.txt
 ```
 
-The stage does not run expensive TTS by default; it prepares inspectable inputs first so weak script chunks can be fixed before synthesis. The later `assemble` stage only uses generated narration if `audio/narration.wav` exists; otherwise it preserves original source audio when present or exports a video-only lecture.
+The stage does not run expensive TTS by default; it prepares inspectable inputs first so weak script chunks can be fixed before synthesis. With `--generate-voice`, it still creates `audio/narration.wav` as a stitched review/backcompat file, but v2 assembly uses the per-block WAV files. If those block WAVs are missing, `assemble` falls back to the legacy source-video path until voice generation is complete.
 
 ## Reproduce Current Baseline
 
@@ -179,8 +179,6 @@ ffmpeg -y \
 
 The voice synthesis baseline remains stable, while the pipeline now prepares voice inputs in a run-scoped manifest. The next voice work should focus on:
 
-- executing the manifest command from the CLI when explicitly requested,
 - loudness normalization and silence trimming,
 - audio QA metrics per generated chunk,
-- final assembly with the video control timeline.
-
+- richer per-block pacing controls for the edit-plan renderer.

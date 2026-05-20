@@ -1,0 +1,12 @@
+[INFO] [1779259463.667907124] [counter_publisher]: counter_publisher publishing Int32 on /lesson/raw_temperature, start=2, step=2, max_count=10
+[INFO] [1779259464.154933169] [counter_publisher]: published count=2 topic=/lesson/raw_temperature
+[INFO] [1779259464.654597210] [counter_publisher]: published count=4 topic=/lesson/raw_temperature
+[INFO] [1779259465.154583798] [counter_publisher]: published count=6 topic=/lesson/raw_temperature
+[INFO] [1779259465.654941285] [counter_publisher]: published count=8 topic=/lesson/raw_temperature
+[INFO] [1779259466.154691265] [counter_publisher]: published count=10 topic=/lesson/raw_temperature
+[INFO] [1779259466.654560812] [counter_publisher]: published count=12 topic=/lesson/raw_temperature
+[INFO] [1779259467.154935476] [counter_publisher]: published count=14 topic=/lesson/raw_temperature
+[INFO] [1779259467.654640898] [counter_publisher]: published count=16 topic=/lesson/raw_temperature
+[INFO] [1779259468.154766707] [counter_publisher]: published count=18 topic=/lesson/raw_temperature
+[INFO] [1779259468.654579044] [counter_publisher]: published count=20 topic=/lesson/raw_temperature
+[INFO] [1779259468.654784539] [counter_publisher]: counter_publisher completed planned message count

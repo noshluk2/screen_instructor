@@ -1,0 +1,21 @@
+[INFO] [1779259397.588215204] [number_transformer]: number_transformer subscribing Int32 on /lesson/count, publishing Int32 on /lesson/doubled, multiplier=2, offset=0
+[INFO] [1779259401.079451591] [number_transformer]: received 1 from /lesson/count; published transformed=2 on /lesson/doubled
+[INFO] [1779259401.577515201] [number_transformer]: received 2 from /lesson/count; published transformed=4 on /lesson/doubled
+[INFO] [1779259402.080656047] [number_transformer]: received 3 from /lesson/count; published transformed=6 on /lesson/doubled
+[INFO] [1779259402.577762002] [number_transformer]: received 4 from /lesson/count; published transformed=8 on /lesson/doubled
+[INFO] [1779259403.077940789] [number_transformer]: received 5 from /lesson/count; published transformed=10 on /lesson/doubled
+[INFO] [1779259403.580112959] [number_transformer]: received 6 from /lesson/count; published transformed=12 on /lesson/doubled
+[INFO] [1779259404.077759133] [number_transformer]: received 7 from /lesson/count; published transformed=14 on /lesson/doubled
+[INFO] [1779259404.577680079] [number_transformer]: received 8 from /lesson/count; published transformed=16 on /lesson/doubled
+[INFO] [1779259405.085238552] [number_transformer]: received 9 from /lesson/count; published transformed=18 on /lesson/doubled
+[INFO] [1779259405.581288846] [number_transformer]: received 10 from /lesson/count; published transformed=20 on /lesson/doubled
+[INFO] [1779259406.077539787] [number_transformer]: received 11 from /lesson/count; published transformed=22 on /lesson/doubled
+[INFO] [1779259406.577767425] [number_transformer]: received 12 from /lesson/count; published transformed=24 on /lesson/doubled
+[INFO] [1779259407.077737022] [number_transformer]: received 13 from /lesson/count; published transformed=26 on /lesson/doubled
+[INFO] [1779259407.577927850] [number_transformer]: received 14 from /lesson/count; published transformed=28 on /lesson/doubled
+[INFO] [1779259408.077460006] [number_transformer]: received 15 from /lesson/count; published transformed=30 on /lesson/doubled
+[INFO] [1779259408.577573261] [number_transformer]: received 16 from /lesson/count; published transformed=32 on /lesson/doubled
+[INFO] [1779259409.078667004] [number_transformer]: received 17 from /lesson/count; published transformed=34 on /lesson/doubled
+[INFO] [1779259409.577856804] [number_transformer]: received 18 from /lesson/count; published transformed=36 on /lesson/doubled
+[INFO] [1779259410.077678848] [number_transformer]: received 19 from /lesson/count; published transformed=38 on /lesson/doubled
+[INFO] [1779259410.579203662] [number_transformer]: received 20 from /lesson/count; published transformed=40 on /lesson/doubled

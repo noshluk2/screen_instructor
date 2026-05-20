@@ -1,0 +1,11 @@
+[INFO] [1779259460.664481383] [number_transformer]: number_transformer subscribing Int32 on /lesson/raw_temperature, publishing Int32 on /lesson/temperature_scaled, multiplier=10, offset=0
+[INFO] [1779259464.155279657] [number_transformer]: received 2 from /lesson/raw_temperature; published transformed=20 on /lesson/temperature_scaled
+[INFO] [1779259464.654826992] [number_transformer]: received 4 from /lesson/raw_temperature; published transformed=40 on /lesson/temperature_scaled
+[INFO] [1779259465.154792686] [number_transformer]: received 6 from /lesson/raw_temperature; published transformed=60 on /lesson/temperature_scaled
+[INFO] [1779259465.655518932] [number_transformer]: received 8 from /lesson/raw_temperature; published transformed=80 on /lesson/temperature_scaled
+[INFO] [1779259466.155137225] [number_transformer]: received 10 from /lesson/raw_temperature; published transformed=100 on /lesson/temperature_scaled
+[INFO] [1779259466.654770480] [number_transformer]: received 12 from /lesson/raw_temperature; published transformed=120 on /lesson/temperature_scaled
+[INFO] [1779259467.155218247] [number_transformer]: received 14 from /lesson/raw_temperature; published transformed=140 on /lesson/temperature_scaled
+[INFO] [1779259467.654889194] [number_transformer]: received 16 from /lesson/raw_temperature; published transformed=160 on /lesson/temperature_scaled
+[INFO] [1779259468.155735035] [number_transformer]: received 18 from /lesson/raw_temperature; published transformed=180 on /lesson/temperature_scaled
+[INFO] [1779259468.655046373] [number_transformer]: received 20 from /lesson/raw_temperature; published transformed=200 on /lesson/temperature_scaled

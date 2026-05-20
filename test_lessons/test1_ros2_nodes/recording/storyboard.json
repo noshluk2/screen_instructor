@@ -1,0 +1,80 @@
+[
+  {
+    "scene_id": "scene_001_intro",
+    "title": "What we are building",
+    "visual": "visuals/workspace_package_layout.png",
+    "screen_action": "Show the lesson folder, curriculum file, and workspace layout diagram.",
+    "narration_goal": "State the five learning outcomes: workspace, package, nodes, topics, and messages.",
+    "evidence": [
+      "Build and run a small ROS2 Python package where nodes communicate through topics using typed messages."
+    ]
+  },
+  {
+    "scene_id": "scene_002_workspace_package",
+    "title": "Workspace and package structure",
+    "visual": "visuals/workspace_package_layout.png",
+    "screen_action": "Open ros2_ws/src/lesson_nodes_py, package.xml, and setup.py.",
+    "narration_goal": "Explain that the workspace contains packages, and the package exposes Python node executables.",
+    "evidence": [
+      "ros2_ws/src",
+      "package.xml",
+      "setup.py"
+    ]
+  },
+  {
+    "scene_id": "scene_003_build",
+    "title": "Build with colcon",
+    "visual": "visuals/workspace_package_layout.png",
+    "screen_action": "Run ./scripts/build_workspace.sh or show the saved build.log.",
+    "narration_goal": "Connect colcon build to build/install/log outputs and the install setup file.",
+    "evidence": [
+      "Summary: 1 package finished [1.22s]"
+    ]
+  },
+  {
+    "scene_id": "scene_004_node_flow",
+    "title": "Nodes, topics, and message types",
+    "visual": "visuals/node_topic_message_flow.png",
+    "screen_action": "Show the four node files and the node-topic-message flow diagram.",
+    "narration_goal": "Explain that nodes communicate through topic names and typed messages, not direct function calls.",
+    "evidence": [
+      "/lesson/count",
+      "/lesson/doubled",
+      "/lesson/status",
+      "std_msgs/msg/Int32",
+      "std_msgs/msg/String"
+    ]
+  },
+  {
+    "scene_id": "scene_005_run_default",
+    "title": "Run the default topic pipeline",
+    "visual": "visuals/node_topic_message_flow.png",
+    "screen_action": "Run ./scripts/run_smoke_test.sh, then open the default logs.",
+    "narration_goal": "Show count values being published, transformed, converted to status text, and received.",
+    "evidence": [
+      "[INFO] [1779256241.109751178] [status_listener]: heard status #1 on /lesson/status: doubled value: 2"
+    ]
+  },
+  {
+    "scene_id": "scene_006_change_topics",
+    "title": "Change topics without changing code",
+    "visual": "visuals/topic_change_same_nodes.png",
+    "screen_action": "Run ./scripts/run_topic_change_demo.sh and compare the changed topic names.",
+    "narration_goal": "Explain that the same executables work because topic names are runtime parameters.",
+    "evidence": [
+      "[INFO] [1779256287.643281732] [status_listener]: heard status #1 on /lesson/temperature_status: scaled temperature: 40"
+    ]
+  },
+  {
+    "scene_id": "scene_007_wrap",
+    "title": "Lesson recap",
+    "visual": "visuals/topic_change_same_nodes.png",
+    "screen_action": "Show execution/history.jsonl and summarize the successful checks.",
+    "narration_goal": "Reinforce the five learning outcomes and mention that the fixture is ready for recording.",
+    "evidence": [
+      "build_workspace:passed",
+      "run_smoke_test:passed",
+      "run_topic_change_demo:passed"
+    ]
+  }
+]

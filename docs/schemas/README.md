@@ -29,19 +29,23 @@ The default run path is video-only. `sources/*` artifacts are reserved for devel
 - `timeline/lecture_timeline.jsonl`: canonical teaching events merged from visual and non-visual sources
 - `timeline/concept_requests.jsonl`: missing concept explanations requested by the concept detector
 - `timeline/lecture_plan.json`: planned teaching sections, concept placement, and video controls
+- `timeline/lecture_edit_plan.json`: v2 edit decision list for walkthrough clips, concept inserts, block narration, visuals, and resume points
 - `timeline/lecture_segments.json`: grouped teaching sections
 - `timeline/teaching_notes.jsonl`: evidence, technical context, takeaway, and warning notes per segment
 - `script/script_chunks.jsonl`: timed narration chunks
 - `script/lecture_script.md`: deterministic lecture script
 - `script/lecture_ready_transcript.md`: clean transcript intended for section-by-section TTS
 - `script/subtitles.srt`: sidecar subtitles
-- `audio/narration_manifest.json`: voice generation readiness, chunk paths, reference checks, and generation command
-- `audio/chunks/*.txt`: per-section voice text that can be regenerated independently
+- `audio/narration_manifest.json`: voice generation readiness, block paths, reference checks, and generation command
+- `audio/blocks/*.txt`: v2 per-edit-block voice text
+- `audio/blocks/*.wav`: generated v2 per-edit-block narration audio
+- `visuals/*.svg` and `visuals/*.png`: deterministic concept explainer surfaces
 - `components/component_manifest.json`: component registry for the run
 - `components/component_summary.json`: latest status and outputs for executed components
 - `components/component_trace.jsonl`: start/finish events for component-level debugging
 - `render/render_manifest.json`: assembly decision, chosen audio source, ffmpeg command, and output facts
 - `render/final_lecture.mp4`: exported lecture video with generated narration, original audio, or no audio
+- `reports/timing_qa.json`: edit-plan concept coverage, block asset coverage, and rendered-duration checks
 
 ## Schema Source
 

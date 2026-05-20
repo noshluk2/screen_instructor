@@ -79,7 +79,7 @@ def _add_voice_generation_flag(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--generate-voice",
         action="store_true",
-        help="Run the local TTS generator and create audio/narration.wav before assembling the lecture.",
+        help="Run the local TTS generator and create per-block audio plus audio/narration.wav before assembling the lecture.",
     )
 
 
@@ -209,6 +209,8 @@ def _print_stage_complete(context: StageContext, stage_name: str, result: dict[s
 
 def _audio_description(render_manifest: dict[str, Any]) -> str:
     strategy = render_manifest.get("audio_strategy")
+    if strategy == "edit_plan_generated_blocks":
+        return "timeline-directed edit plan with per-block generated narration"
     if strategy == "generated_narration":
         return "generated narration audio"
     if strategy == "source_video_audio":

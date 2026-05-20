@@ -16,6 +16,7 @@ class RunPaths:
     logs_dir: Path
     sources_dir: Path
     visual_dir: Path
+    visuals_dir: Path
     media_dir: Path
     cache_dir: Path
     timeline_dir: Path
@@ -23,6 +24,7 @@ class RunPaths:
     script_dir: Path
     components_dir: Path
     audio_dir: Path
+    audio_blocks_dir: Path
     render_dir: Path
     manifest_path: Path
     media_manifest_path: Path
@@ -59,6 +61,7 @@ class RunPaths:
     lecture_timeline_path: Path
     concept_requests_path: Path
     lecture_plan_path: Path
+    lecture_edit_plan_path: Path
     lecture_segments_path: Path
     teaching_notes_path: Path
     lecture_script_path: Path
@@ -68,6 +71,7 @@ class RunPaths:
     subtitles_path: Path
     narration_manifest_path: Path
     narration_path: Path
+    timing_qa_path: Path
     render_manifest_path: Path
     final_lecture_path: Path
 
@@ -94,6 +98,7 @@ def build_run_paths(repo_root: Path, run_id: str, workspace_dir: str = "workspac
         logs_dir=run_dir / "logs",
         sources_dir=run_dir / "sources",
         visual_dir=run_dir / "visual",
+        visuals_dir=run_dir / "visuals",
         media_dir=run_dir / "media",
         cache_dir=run_dir / "cache",
         timeline_dir=run_dir / "timeline",
@@ -101,6 +106,7 @@ def build_run_paths(repo_root: Path, run_id: str, workspace_dir: str = "workspac
         script_dir=run_dir / "script",
         components_dir=run_dir / "components",
         audio_dir=run_dir / "audio",
+        audio_blocks_dir=run_dir / "audio" / "blocks",
         render_dir=run_dir / "render",
         manifest_path=run_dir / "manifest.json",
         media_manifest_path=run_dir / "media" / "media_manifest.json",
@@ -137,6 +143,7 @@ def build_run_paths(repo_root: Path, run_id: str, workspace_dir: str = "workspac
         lecture_timeline_path=run_dir / "timeline" / "lecture_timeline.jsonl",
         concept_requests_path=run_dir / "timeline" / "concept_requests.jsonl",
         lecture_plan_path=run_dir / "timeline" / "lecture_plan.json",
+        lecture_edit_plan_path=run_dir / "timeline" / "lecture_edit_plan.json",
         lecture_segments_path=run_dir / "timeline" / "lecture_segments.json",
         teaching_notes_path=run_dir / "timeline" / "teaching_notes.jsonl",
         lecture_script_path=run_dir / "script" / "lecture_script.md",
@@ -146,6 +153,7 @@ def build_run_paths(repo_root: Path, run_id: str, workspace_dir: str = "workspac
         subtitles_path=run_dir / "script" / "subtitles.srt",
         narration_manifest_path=run_dir / "audio" / "narration_manifest.json",
         narration_path=run_dir / "audio" / "narration.wav",
+        timing_qa_path=run_dir / "reports" / "timing_qa.json",
         render_manifest_path=run_dir / "render" / "render_manifest.json",
         final_lecture_path=run_dir / "render" / "final_lecture.mp4",
     )
@@ -161,6 +169,7 @@ def ensure_run_directories(paths: RunPaths) -> None:
         paths.logs_dir,
         paths.sources_dir,
         paths.visual_dir,
+        paths.visuals_dir,
         paths.media_dir,
         paths.cache_dir,
         paths.timeline_dir,
@@ -169,6 +178,7 @@ def ensure_run_directories(paths: RunPaths) -> None:
         paths.components_dir,
         paths.audio_dir,
         paths.audio_dir / "chunks",
+        paths.audio_blocks_dir,
         paths.render_dir,
     ):
         directory.mkdir(parents=True, exist_ok=True)

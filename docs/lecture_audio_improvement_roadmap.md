@@ -30,7 +30,7 @@ These are the next ten improvements in ascending component order. The goal is be
    Generate narration that introduces missing concepts before the visible action and writes a clean TTS transcript. This has now started with `script/lecture_ready_transcript.md`, enriched teaching notes, and concept-aware script chunks.
 
 10. Components 17-18 - Section-Level Voice Preparation And Lecture Assembly
-    Prepare per-section voice text, pronunciation replacements, reference-voice checks, and a reproducible generation command before expensive synthesis. Then connect the screen recording with generated narration when available, original lecture audio when narration is absent, or video-only output when no audio exists. This has now started with `audio/narration_manifest.json`, `audio/chunks/*.txt`, `render/render_manifest.json`, and `render/final_lecture.mp4`.
+    Prepare per-block voice text, pronunciation replacements, reference-voice checks, and a reproducible generation command before expensive synthesis. Then render the edit plan when block audio is complete, or fall back to generated narration, original lecture audio, or video-only output when block audio is absent. This has now started with `timeline/lecture_edit_plan.json`, `audio/blocks/*.txt`, `audio/narration_manifest.json`, `reports/timing_qa.json`, `render/render_manifest.json`, and `render/final_lecture.mp4`.
 
 ## Implemented In This Slice
 
@@ -38,7 +38,7 @@ These are the next ten improvements in ascending component order. The goal is be
 - New `concepts` stage for concept explanation requests.
 - New `plan` stage for lecture sections and video control actions.
 - Enhanced `script` stage that includes concept explanations and writes a voice-ready transcript.
-- New `voice` stage that prepares TTS chunks and a narration manifest without forcing heavy local synthesis during every pipeline run.
-- New `assemble` stage that exports the final lecture video while handling generated audio, original audio, and silent-video cases explicitly.
+- New `voice` stage that prepares edit-plan block audio inputs and a narration manifest without forcing heavy local synthesis during every pipeline run.
+- New `assemble` stage that exports an edit-plan lecture when block WAVs are ready, while preserving generated-audio, original-audio, and silent-video fallback cases.
 - Default `run` is now video-only; source extraction stages are debug-only and no longer run in the normal pipeline.
 - Media, source-audio, OCR-quality, and stage-cache manifests are now part of the run contract.

@@ -1,0 +1,41 @@
+Welcome to this ROS2 beginner lesson. In this recording, we are not guessing from an old lecture video. We are using a prepared lesson fixture: first the code was written, then it was tested, then the diagrams and recording plan were generated from the actual files and logs.
+
+The learning outcomes are simple and important. By the end of the lesson, you should understand what a ROS2 workspace is, what a package is, what nodes are, how topics connect nodes, and how messages define the type of data moving through those topics.
+
+We start with the workspace. A ROS2 workspace is the outer folder where we keep source packages and build outputs together. In this lesson the workspace is named ros2_ws. Inside it, the important source folder is ros2_ws slash src. That is where ROS2 packages live before we build them. After a build, ROS2 also creates build, install, and log folders. The install folder is especially important because its setup file lets the terminal discover and run the package.
+
+Inside src, we have one package named lesson_nodes_py. A ROS2 package is more than a random Python folder. It has metadata in package dot xml, it has setup configuration, and it exposes executable entry points in setup dot py. Those entry points are what make commands like ros2 run lesson_nodes_py counter_publisher possible.
+
+When you are learning ROS2, this folder layout matters because it gives you a mental map. If something is source code, look in src. If something was produced by the build tool, look in build, install, or log. If a node does not appear when you try to run it, the first question is usually: did we build the workspace, and did we source the install setup file?
+
+Now look at the nodes. A node is one running process with one focused responsibility. The first node is counter_publisher. It publishes integer messages. Notice that the topic name is not hard coded as a fixed idea. It is a parameter named output_topic. The start value, step value, maximum count, and publish period are parameters too. This is a useful ROS2 habit: write reusable node code, then configure behavior when you launch it.
+
+That design is small, but it is the same pattern used in real robotics projects. A sensor node may publish readings. A processing node may transform those readings. A status node may convert internal data into a human readable state. Each node stays easier to test because it has a narrow job and communicates through an explicit ROS2 interface.
+
+The second node is number_transformer. It subscribes to one integer topic, applies a transformation, and publishes the transformed integer on another topic. In the default run, it listens on slash lesson slash count, doubles each value, and publishes on slash lesson slash doubled. The message type stays std_msgs slash msg slash Int32.
+
+The third node is status_announcer. It receives the transformed integer and converts it into a text status message. That text is published as std_msgs slash msg slash String. The fourth node is status_listener. It subscribes to the status topic and logs each string it receives.
+
+This is the main ROS2 communication idea: these nodes do not call each other directly like normal Python functions. They communicate through named topics. Publishers and subscribers meet when the topic name and message type match. If the publisher sends Int32 on one topic, the subscriber must listen to that same topic with the same message type.
+
+Before running the nodes, we build the workspace with colcon. The build command compiles or installs the package into the workspace install area. After that, sourcing install slash setup dot bash makes the package available to ROS2 commands in the terminal.
+
+In the screen recording, the build step is not just a formality. It is a checkpoint. If the build fails, the lecture should stop and fix the package before moving on. If the build passes, we know that the package metadata, Python entry points, and basic installation layout are valid. That is why this workflow records logs and execution history instead of relying only on narration.
+
+In the default topic pipeline, the flow is slash lesson slash count to slash lesson slash doubled to slash lesson slash status. The counter publishes numbers from one up to twenty. The transformer doubles them, so the final transformed value is forty. Then the status announcer turns that number into a readable status message, doubled value colon forty. The listener receives that status and writes it to the log.
+
+The logs are important because they prove the behavior. The counter log proves that numbers were published. The transformer log proves that values were received and doubled. The announcer log proves that the numeric result became a string. The listener log proves that the final subscriber actually heard the message.
+
+This is also how you should debug ROS2 systems. Do not only ask whether a node is running. Ask what topic it publishes on, what topic it subscribes to, and what message type it expects. Then check whether the logs show the same contract from both sides. If the names do not match, the nodes will not meet. If the types do not match, the connection is wrong even if the names look similar.
+
+Next, we change the topic names without changing the node code. This is the same package and the same executables, but now the topics are slash lesson slash raw_temperature, slash lesson slash temperature_scaled, and slash lesson slash temperature_status. The number transformer uses a multiplier of ten. The counter publishes values up to twenty, so the transformed value reaches two hundred.
+
+This second run demonstrates why parameters are powerful in ROS2. The code did not need a rewrite to move from a counting example to a temperature-style example. The communication addresses changed, but the node responsibilities stayed the same. The message contract also stayed clear: integer messages between numeric nodes, and string messages for the status output.
+
+This is the practical lesson behind topics. A topic is not the data itself. It is the named channel where data appears. The message is the shape of that data. The node is the process that publishes or subscribes. Once those three pieces are separated in your mind, ROS2 becomes much easier to reason about.
+
+Finally, the execution history and pre-recording QA show that the lesson is not just a script. The workspace built successfully. The default topic pipeline passed. The changed-topic pipeline passed. The generated diagrams and recording plan exist. The QA report says the lesson is ready.
+
+So the full picture is this. The workspace is the container for packages and build outputs. The package contains metadata, executable entry points, and node code. Nodes are independent running processes. Topics are the named channels that connect publishers and subscribers. Messages are the typed data structures sent over those topics. Once you understand those five pieces, you have the foundation for building larger ROS2 systems.
+
+From here, the natural next steps are to add custom message types, use launch files so multiple nodes start together, inspect the graph with ROS2 command line tools, and then connect the same pattern to a real robot or simulator. But every one of those later steps depends on the foundation shown here: build the workspace, run focused nodes, connect them with topics, and verify the messages from logs.

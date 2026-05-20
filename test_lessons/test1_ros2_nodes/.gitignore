@@ -1,0 +1,13 @@
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+.tts_venv/
+
+recording/raw/
+recording/logs/
+recording/audio/
+recording/final/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/

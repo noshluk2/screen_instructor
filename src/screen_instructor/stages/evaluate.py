@@ -52,6 +52,7 @@ def run(context: StageContext) -> dict[str, object]:
     component_trace_events = read_jsonl(context.run_paths.component_trace_path) if context.run_paths.component_trace_path.exists() else []
     render_manifest = read_json(context.run_paths.render_manifest_path) if context.run_paths.render_manifest_path.exists() else {}
     narration_manifest = read_json(context.run_paths.narration_manifest_path) if context.run_paths.narration_manifest_path.exists() else {}
+    timing_qa = read_json(context.run_paths.timing_qa_path) if context.run_paths.timing_qa_path.exists() else {}
     script_quality = read_json(context.run_paths.reports_dir / "script_quality.json") if (context.run_paths.reports_dir / "script_quality.json").exists() else {}
     ocr_quality = read_json(context.run_paths.ocr_quality_report_path) if context.run_paths.ocr_quality_report_path.exists() else {}
 
@@ -94,6 +95,10 @@ def run(context: StageContext) -> dict[str, object]:
         warnings.append("Stage cache metadata was not created.")
     if not context.run_paths.render_manifest_path.exists():
         warnings.append("Render manifest was not created.")
+    if not context.run_paths.lecture_edit_plan_path.exists():
+        warnings.append("Lecture edit plan was not created.")
+    if not context.run_paths.timing_qa_path.exists():
+        warnings.append("Timing QA report was not created.")
     if not context.run_paths.final_lecture_path.exists():
         warnings.append("Final lecture video was not created.")
     if isinstance(script_quality, dict) and script_quality.get("status") == "warning":
@@ -106,6 +111,12 @@ def run(context: StageContext) -> dict[str, object]:
         alignment = render_manifest.get("alignment", {})
         if isinstance(alignment, dict) and alignment.get("strategy") in {"extend_video_to_generated_audio", "pad_generated_audio_to_video"}:
             warnings.append(f"Assembly changed duration alignment using {alignment.get('strategy')}.")
+    if isinstance(timing_qa, dict) and timing_qa.get("status") == "failed":
+        failures.extend(str(item) for item in timing_qa.get("failures", []))
+    if isinstance(timing_qa, dict) and timing_qa.get("status") == "partial":
+        warnings.extend(str(item) for item in timing_qa.get("warnings", []))
+    if isinstance(timing_qa, dict) and timing_qa.get("missing_audio_blocks") and narration_manifest.get("generation_requested"):
+        failures.append("Voice generation was requested but one or more edit-plan block WAVs are missing.")
 
     golden = _load_golden_expectations(context.repo_root / "tests" / "golden_cases")
     golden_summary = {
@@ -138,9 +149,13 @@ def run(context: StageContext) -> dict[str, object]:
             "stage_cache_exists": context.run_paths.stage_cache_path.exists(),
             "ocr_quality_report_exists": context.run_paths.ocr_quality_report_path.exists(),
             "render_manifest_exists": context.run_paths.render_manifest_path.exists(),
+            "lecture_edit_plan_exists": context.run_paths.lecture_edit_plan_path.exists(),
+            "timing_qa_exists": context.run_paths.timing_qa_path.exists(),
             "final_lecture_exists": context.run_paths.final_lecture_path.exists(),
             "assembly_audio_strategy": render_manifest.get("audio_strategy") if isinstance(render_manifest, dict) else None,
             "assembly_alignment": render_manifest.get("alignment") if isinstance(render_manifest, dict) else None,
+            "edit_plan_block_count": timing_qa.get("edit_plan_block_count") if isinstance(timing_qa, dict) else None,
+            "timing_qa_status": timing_qa.get("status") if isinstance(timing_qa, dict) else None,
             "narration_status": narration_manifest.get("status") if isinstance(narration_manifest, dict) else None,
             "generated_narration_exists": narration_manifest.get("generated_narration_exists") if isinstance(narration_manifest, dict) else None,
             "script_quality_status": script_quality.get("status") if isinstance(script_quality, dict) else None,

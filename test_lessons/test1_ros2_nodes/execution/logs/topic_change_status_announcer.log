@@ -1,0 +1,11 @@
+[INFO] [1779259460.663998338] [status_announcer]: status_announcer subscribing Int32 on /lesson/temperature_scaled, publishing String on /lesson/temperature_status, label=scaled temperature
+[INFO] [1779259464.155693264] [status_announcer]: received transformed=20 from /lesson/temperature_scaled; published status='scaled temperature: 20' on /lesson/temperature_status
+[INFO] [1779259464.655263337] [status_announcer]: received transformed=40 from /lesson/temperature_scaled; published status='scaled temperature: 40' on /lesson/temperature_status
+[INFO] [1779259465.155578937] [status_announcer]: received transformed=60 from /lesson/temperature_scaled; published status='scaled temperature: 60' on /lesson/temperature_status
+[INFO] [1779259465.655787095] [status_announcer]: received transformed=80 from /lesson/temperature_scaled; published status='scaled temperature: 80' on /lesson/temperature_status
+[INFO] [1779259466.155218116] [status_announcer]: received transformed=100 from /lesson/temperature_scaled; published status='scaled temperature: 100' on /lesson/temperature_status
+[INFO] [1779259466.654972061] [status_announcer]: received transformed=120 from /lesson/temperature_scaled; published status='scaled temperature: 120' on /lesson/temperature_status
+[INFO] [1779259467.155456831] [status_announcer]: received transformed=140 from /lesson/temperature_scaled; published status='scaled temperature: 140' on /lesson/temperature_status
+[INFO] [1779259467.655199305] [status_announcer]: received transformed=160 from /lesson/temperature_scaled; published status='scaled temperature: 160' on /lesson/temperature_status
+[INFO] [1779259468.155570848] [status_announcer]: received transformed=180 from /lesson/temperature_scaled; published status='scaled temperature: 180' on /lesson/temperature_status
+[INFO] [1779259468.655114052] [status_announcer]: received transformed=200 from /lesson/temperature_scaled; published status='scaled temperature: 200' on /lesson/temperature_status

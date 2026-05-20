@@ -406,6 +406,7 @@ Purpose: combine the screen recording, generated lecture audio when available, o
 Outputs:
 
 - selected audio strategy,
+- edit-plan render strategy when block audio is complete,
 - final audio when available,
 - final narrated or video-only lecture,
 - subtitles,
@@ -415,7 +416,10 @@ Outputs:
 
 Important behavior:
 
-- generated narration wins when `audio/narration.wav` exists,
+- `timeline/lecture_edit_plan.json` wins when all `audio/blocks/*.wav` files exist,
+- walkthrough blocks may hold their final frame inside that block when narration is longer than the source clip,
+- concept insert blocks render deterministic visual surfaces or hold-frame fallbacks,
+- legacy generated narration still uses `audio/narration.wav` when block audio is not ready,
 - original source-video audio is preserved when generated narration is absent and the source has audio,
 - video-only output is valid when neither generated nor source audio exists.
 
@@ -447,4 +451,3 @@ Every component should eventually have:
 - golden examples,
 - failure modes,
 - review artifact.
-

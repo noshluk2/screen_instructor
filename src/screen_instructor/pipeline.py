@@ -89,8 +89,14 @@ STAGE_INPUT_ARTIFACTS: dict[str, tuple[str, ...]] = {
     "script": ("lecture_timeline_path", "lecture_plan_path", "concept_requests_path"),
     "graph": ("events_path",),
     "write": ("events_path", "graph_path"),
-    "voice": ("lecture_ready_transcript_path", "script_chunks_path"),
-    "assemble": ("manifest_path", "narration_manifest_path", "narration_path", "source_audio_manifest_path"),
+    "voice": ("lecture_ready_transcript_path", "script_chunks_path", "lecture_edit_plan_path"),
+    "assemble": (
+        "manifest_path",
+        "narration_manifest_path",
+        "narration_path",
+        "lecture_edit_plan_path",
+        "source_audio_manifest_path",
+    ),
 }
 
 STAGE_ARTIFACTS = {
@@ -113,6 +119,7 @@ STAGE_ARTIFACTS = {
         "lecture_segments_path",
         "teaching_notes_path",
         "script_generation_context_path",
+        "lecture_edit_plan_path",
         "lecture_script_path",
         "lecture_ready_transcript_path",
         "script_chunks_path",
@@ -122,7 +129,7 @@ STAGE_ARTIFACTS = {
     "write": ("chapter_summary_path", "objective_path", "conceptual_path", "final_transcript_path"),
     "evaluate": ("quality_report_path",),
     "voice": ("narration_manifest_path", "narration_path"),
-    "assemble": ("render_manifest_path", "final_lecture_path"),
+    "assemble": ("timing_qa_path", "render_manifest_path", "final_lecture_path"),
     "review": (),
 }
 

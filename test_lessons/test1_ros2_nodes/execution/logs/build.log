@@ -1,0 +1,7 @@
+== build_workspace ==
+root=/home/luqman/repos/screen_instructor/test_lessons/test1_ros2_nodes
+ros_distro=jazzy
+Starting >>> lesson_nodes_py
+Finished <<< lesson_nodes_py [1.20s]
+
+Summary: 1 package finished [1.35s]

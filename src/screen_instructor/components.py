@@ -159,7 +159,7 @@ COMPONENT_SPECS: tuple[ComponentSpec, ...] = (
         stage="script",
         purpose="Write grounded, natural narration for the final lecture.",
         inputs=["lecture_timeline.jsonl", "lecture_plan.json", "concept_requests.jsonl"],
-        outputs=["script/lecture_script.md", "script/script_chunks.jsonl", "script/lecture_ready_transcript.md"],
+        outputs=["script/lecture_script.md", "script/script_chunks.jsonl", "script/lecture_ready_transcript.md", "timeline/lecture_edit_plan.json"],
         quality_controls=["no unsupported claims", "voice-ready phrasing", "timing estimate"],
     ),
     ComponentSpec(
@@ -179,7 +179,7 @@ COMPONENT_SPECS: tuple[ComponentSpec, ...] = (
         stage="future",
         purpose="Prepare inserted diagrams, holds, overlays, or whiteboard surfaces.",
         inputs=["concept explanations", "video control timeline"],
-        outputs=["visual explainer plans"],
+        outputs=["visuals/*.svg", "visuals/*.png"],
         quality_controls=["return point", "surface type", "diagram text budget"],
     ),
     ComponentSpec(
@@ -198,8 +198,8 @@ COMPONENT_SPECS: tuple[ComponentSpec, ...] = (
         name="Voice Generation",
         stage="voice",
         purpose="Prepare and eventually synthesize section-by-section lecture audio in the instructor voice.",
-        inputs=["script/lecture_ready_transcript.md", "voice reference audio", "voice reference text"],
-        outputs=["audio/narration_manifest.json", "audio/chunks/*.txt", "audio/narration.wav"],
+        inputs=["timeline/lecture_edit_plan.json", "script/lecture_ready_transcript.md", "voice reference audio", "voice reference text"],
+        outputs=["audio/narration_manifest.json", "audio/blocks/*.txt", "audio/blocks/*.wav", "audio/narration.wav"],
         quality_controls=["reference transcript match", "chunk size", "pronunciation normalization", "post-processing plan"],
     ),
     ComponentSpec(
@@ -207,10 +207,10 @@ COMPONENT_SPECS: tuple[ComponentSpec, ...] = (
         order=18,
         name="Assembly And Export",
         stage="assemble",
-        purpose="Connect the screen recording with the best available lecture audio and export a complete lecture file.",
-        inputs=["source video", "generated narration audio", "source video audio", "subtitles"],
-        outputs=["render/final_lecture.mp4", "render/render_manifest.json"],
-        quality_controls=["generated audio preferred when present", "source audio fallback", "video-only fallback", "render command trace"],
+        purpose="Render an edit-plan lecture when block audio is available, otherwise keep the legacy source/video fallback.",
+        inputs=["source video", "timeline/lecture_edit_plan.json", "audio/blocks/*.wav", "source video audio", "subtitles"],
+        outputs=["render/final_lecture.mp4", "render/render_manifest.json", "reports/timing_qa.json"],
+        quality_controls=["edit plan coverage", "planned pause timing", "source audio fallback", "video-only fallback", "render command trace"],
     ),
 )
 

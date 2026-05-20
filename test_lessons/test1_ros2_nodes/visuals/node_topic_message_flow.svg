@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <marker id="arrow" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto">
+    <path d="M2,2 L14,8 L2,14 Z" fill="#243447"/>
+  </marker>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<text x="72" y="88" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="46" font-weight="800" fill="#172033">Nodes Communicating Over Topics</text>
+
+<rect x="70" y="270" width="270" height="170" rx="18" fill="#fff0c2" stroke="#b8c2d6" stroke-width="3"/>
+<text x="98" y="328" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">counter_publisher</text>
+<text x="98" y="368" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Publishes</text>
+<text x="98" y="400" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">increasing Int32</text>
+<text x="98" y="432" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">values.</text>
+
+
+<rect x="410" y="270" width="250" height="170" rx="18" fill="#d7ebff" stroke="#b8c2d6" stroke-width="3"/>
+<text x="438" y="328" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">/lesson/count</text>
+<text x="438" y="368" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Topic carrying s</text>
+<text x="438" y="400" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">td_msgs/msg/Int3</text>
+<text x="438" y="432" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">2.</text>
+
+
+<rect x="730" y="270" width="270" height="170" rx="18" fill="#fff0c2" stroke="#b8c2d6" stroke-width="3"/>
+<text x="758" y="328" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">number_transformer</text>
+<text x="758" y="368" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Subscribes,</text>
+<text x="758" y="400" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">doubles, and</text>
+<text x="758" y="432" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">republishes.</text>
+
+
+<rect x="1070" y="270" width="250" height="170" rx="18" fill="#d7ebff" stroke="#b8c2d6" stroke-width="3"/>
+<text x="1098" y="328" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">/lesson/doubled</text>
+<text x="1098" y="368" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Topic carrying</text>
+<text x="1098" y="400" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">transformed</text>
+<text x="1098" y="432" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Int32.</text>
+
+
+<rect x="230" y="610" width="300" height="170" rx="18" fill="#fff0c2" stroke="#b8c2d6" stroke-width="3"/>
+<text x="258" y="668" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">status_announcer</text>
+<text x="258" y="708" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Converts numbers</text>
+<text x="258" y="740" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">into String</text>
+<text x="258" y="772" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">status text.</text>
+
+
+<rect x="610" y="610" width="250" height="170" rx="18" fill="#d7ebff" stroke="#b8c2d6" stroke-width="3"/>
+<text x="638" y="668" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">/lesson/status</text>
+<text x="638" y="708" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Topic carrying s</text>
+<text x="638" y="740" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">td_msgs/msg/Stri</text>
+<text x="638" y="772" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">ng.</text>
+
+
+<rect x="940" y="610" width="270" height="170" rx="18" fill="#fff0c2" stroke="#b8c2d6" stroke-width="3"/>
+<text x="968" y="668" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172033">status_listener</text>
+<text x="968" y="708" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">Receives and</text>
+<text x="968" y="740" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">logs String</text>
+<text x="968" y="772" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="500" fill="#536177">messages.</text>
+
+
+<line x1="340" y1="355" x2="410" y2="355" stroke="#243447" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="247" y="317" width="256" height="48" rx="24" fill="#ffffff" stroke="#b8c2d6" stroke-width="2"/>
+<text x="273" y="349" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#243447">Int32</text>
+
+
+
+<line x1="660" y1="355" x2="730" y2="355" stroke="#243447" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="567" y="317" width="256" height="48" rx="24" fill="#ffffff" stroke="#b8c2d6" stroke-width="2"/>
+<text x="593" y="349" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#243447">Int32</text>
+
+
+
+<line x1="1000" y1="355" x2="1070" y2="355" stroke="#243447" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="907" y="317" width="256" height="48" rx="24" fill="#ffffff" stroke="#b8c2d6" stroke-width="2"/>
+<text x="933" y="349" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#243447">Int32</text>
+
+
+
+<line x1="1195" y1="440" x2="380" y2="610" stroke="#243447" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="659" y="487" width="256" height="48" rx="24" fill="#ffffff" stroke="#b8c2d6" stroke-width="2"/>
+<text x="685" y="519" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#243447">Int32</text>
+
+
+
+<line x1="530" y1="695" x2="610" y2="695" stroke="#243447" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="442" y="657" width="256" height="48" rx="24" fill="#ffffff" stroke="#b8c2d6" stroke-width="2"/>
+<text x="468" y="689" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#243447">String</text>
+
+
+
+<line x1="860" y1="695" x2="940" y2="695" stroke="#243447" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="772" y="657" width="256" height="48" rx="24" fill="#ffffff" stroke="#b8c2d6" stroke-width="2"/>
+<text x="798" y="689" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#243447">String</text>
+
+
+<text x="72" y="145" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="500" fill="#536177">Nodes do not call each other directly. They agree on topic names and message</text>
+<text x="72" y="182" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="500" fill="#536177">types.</text>
+</svg>

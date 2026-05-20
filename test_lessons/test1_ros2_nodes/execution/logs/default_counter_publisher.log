@@ -1,0 +1,22 @@
+[INFO] [1779259400.583803214] [counter_publisher]: counter_publisher publishing Int32 on /lesson/count, start=1, step=1, max_count=20
+[INFO] [1779259401.079121894] [counter_publisher]: published count=1 topic=/lesson/count
+[INFO] [1779259401.577297251] [counter_publisher]: published count=2 topic=/lesson/count
+[INFO] [1779259402.077805498] [counter_publisher]: published count=3 topic=/lesson/count
+[INFO] [1779259402.577429084] [counter_publisher]: published count=4 topic=/lesson/count
+[INFO] [1779259403.077400286] [counter_publisher]: published count=5 topic=/lesson/count
+[INFO] [1779259403.577682134] [counter_publisher]: published count=6 topic=/lesson/count
+[INFO] [1779259404.077268871] [counter_publisher]: published count=7 topic=/lesson/count
+[INFO] [1779259404.577314536] [counter_publisher]: published count=8 topic=/lesson/count
+[INFO] [1779259405.081478801] [counter_publisher]: published count=9 topic=/lesson/count
+[INFO] [1779259405.579385972] [counter_publisher]: published count=10 topic=/lesson/count
+[INFO] [1779259406.077325437] [counter_publisher]: published count=11 topic=/lesson/count
+[INFO] [1779259406.577704195] [counter_publisher]: published count=12 topic=/lesson/count
+[INFO] [1779259407.077436253] [counter_publisher]: published count=13 topic=/lesson/count
+[INFO] [1779259407.577599836] [counter_publisher]: published count=14 topic=/lesson/count
+[INFO] [1779259408.077366078] [counter_publisher]: published count=15 topic=/lesson/count
+[INFO] [1779259408.577343880] [counter_publisher]: published count=16 topic=/lesson/count
+[INFO] [1779259409.080016703] [counter_publisher]: published count=17 topic=/lesson/count
+[INFO] [1779259409.577604948] [counter_publisher]: published count=18 topic=/lesson/count
+[INFO] [1779259410.077651628] [counter_publisher]: published count=19 topic=/lesson/count
+[INFO] [1779259410.577845290] [counter_publisher]: published count=20 topic=/lesson/count
+[INFO] [1779259410.578318566] [counter_publisher]: counter_publisher completed planned message count

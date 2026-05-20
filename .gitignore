@@ -25,6 +25,15 @@ models/*
 !data/inputs/voice_refs/.gitkeep
 !data/intermediate/.gitkeep
 !data/outputs/.gitkeep
+!data/outputs/README.md
+!data/outputs/CHANGELOG.md
+!data/outputs/v1/
+data/outputs/v1/*
+!data/outputs/v1/README.md
+!data/outputs/v2/
+data/outputs/v2/*
+!data/outputs/v2/README.md
+!data/outputs/v2/ARCHITECTURE.md
 !data/test_videos/.gitkeep
 !models/.gitkeep
 # Local sample/media assets

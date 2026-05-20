@@ -1,0 +1,24 @@
+{
+  "lesson_id": "test1_ros2_nodes",
+  "diagrams": [
+    {
+      "diagram_id": "workspace_package_layout",
+      "title": "ROS2 Workspace And Package",
+      "concepts": ["workspace", "package"],
+      "visual_elements": ["ros2_ws", "src", "lesson_nodes_py", "build/install/log outputs"]
+    },
+    {
+      "diagram_id": "node_topic_message_flow",
+      "title": "Nodes Communicating Over Topics",
+      "concepts": ["nodes", "topics", "messages"],
+      "visual_elements": ["counter_publisher", "/lesson/count", "number_transformer", "/lesson/doubled", "status_announcer", "/lesson/status", "status_listener"]
+    },
+    {
+      "diagram_id": "topic_change_same_nodes",
+      "title": "Changing Topic Names Without Changing Node Code",
+      "concepts": ["topics", "parameters", "message contracts"],
+      "visual_elements": ["default topic set", "temperature topic set", "same node executables"]
+    }
+  ]
+}
+

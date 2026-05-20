@@ -83,7 +83,7 @@ screen-instructor lecture samples/video_b.mp4 \
   --voice-ref-text voice_cloning/qwen3_tts_local/refs/luqman_dataset_20s.txt
 ```
 
-The voice stage writes `audio/narration.wav`. The assembly stage prefers that generated narration, then aligns video/audio duration by padding audio or holding the last video frame when needed.
+The voice stage writes `audio/blocks/block_*.wav` for edit-plan rendering and also keeps `audio/narration.wav` as a stitched review/backcompat file. The assembly stage prefers complete block audio plus `timeline/lecture_edit_plan.json`; if block audio is missing, it falls back to the legacy source-video render path.
 
 ## 7. Resume Or Rerun Specific Stages
 

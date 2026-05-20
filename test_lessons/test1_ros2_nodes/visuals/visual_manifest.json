@@ -1,0 +1,36 @@
+{
+  "lesson_id": "test1_ros2_nodes",
+  "lesson_title": "ROS2 Workspaces, Packages, Nodes, Topics, and Messages",
+  "generated_at": "2026-05-20T06:01:09.916590+00:00",
+  "source_curriculum": "curriculum/learning_outcomes.json",
+  "source_diagram_plan": "curriculum/diagram_plan.json",
+  "execution_history": "execution/history.jsonl",
+  "visuals": [
+    {
+      "diagram_id": "workspace_package_layout",
+      "svg": "visuals/workspace_package_layout.svg",
+      "png": "visuals/workspace_package_layout.png"
+    },
+    {
+      "diagram_id": "node_topic_message_flow",
+      "svg": "visuals/node_topic_message_flow.svg",
+      "png": "visuals/node_topic_message_flow.png"
+    },
+    {
+      "diagram_id": "topic_change_same_nodes",
+      "svg": "visuals/topic_change_same_nodes.svg",
+      "png": "visuals/topic_change_same_nodes.png"
+    }
+  ],
+  "diagram_plan_count": 3,
+  "history_steps": [
+    "build_workspace",
+    "run_smoke_test",
+    "run_topic_change_demo"
+  ],
+  "recording_outputs": [
+    "recording/storyboard.json",
+    "recording/storyboard.md",
+    "recording/recording_script.md"
+  ]
+}

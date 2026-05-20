@@ -1,0 +1,21 @@
+[INFO] [1779259397.585104121] [status_listener]: status_listener subscribing String on /lesson/status
+[INFO] [1779259401.081590857] [status_listener]: heard status #1 on /lesson/status: doubled value: 2
+[INFO] [1779259401.578083934] [status_listener]: heard status #2 on /lesson/status: doubled value: 4
+[INFO] [1779259402.081437696] [status_listener]: heard status #3 on /lesson/status: doubled value: 6
+[INFO] [1779259402.578533981] [status_listener]: heard status #4 on /lesson/status: doubled value: 8
+[INFO] [1779259403.078185053] [status_listener]: heard status #5 on /lesson/status: doubled value: 10
+[INFO] [1779259403.580414832] [status_listener]: heard status #6 on /lesson/status: doubled value: 12
+[INFO] [1779259404.078070715] [status_listener]: heard status #7 on /lesson/status: doubled value: 14
+[INFO] [1779259404.578401957] [status_listener]: heard status #8 on /lesson/status: doubled value: 16
+[INFO] [1779259405.086649188] [status_listener]: heard status #9 on /lesson/status: doubled value: 18
+[INFO] [1779259405.581984187] [status_listener]: heard status #10 on /lesson/status: doubled value: 20
+[INFO] [1779259406.077986087] [status_listener]: heard status #11 on /lesson/status: doubled value: 22
+[INFO] [1779259406.578555753] [status_listener]: heard status #12 on /lesson/status: doubled value: 24
+[INFO] [1779259407.078429322] [status_listener]: heard status #13 on /lesson/status: doubled value: 26
+[INFO] [1779259407.580229893] [status_listener]: heard status #14 on /lesson/status: doubled value: 28
+[INFO] [1779259408.077831067] [status_listener]: heard status #15 on /lesson/status: doubled value: 30
+[INFO] [1779259408.578438771] [status_listener]: heard status #16 on /lesson/status: doubled value: 32
+[INFO] [1779259409.081414309] [status_listener]: heard status #17 on /lesson/status: doubled value: 34
+[INFO] [1779259409.578648089] [status_listener]: heard status #18 on /lesson/status: doubled value: 36
+[INFO] [1779259410.078175025] [status_listener]: heard status #19 on /lesson/status: doubled value: 38
+[INFO] [1779259410.579408242] [status_listener]: heard status #20 on /lesson/status: doubled value: 40

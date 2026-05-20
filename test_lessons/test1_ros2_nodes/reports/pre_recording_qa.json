@@ -1,0 +1,100 @@
+{
+  "lesson_id": "test1_ros2_nodes",
+  "generated_at": "2026-05-20T06:45:05.893183+00:00",
+  "ready_for_recording": true,
+  "checks": {
+    "required_files": [
+      {
+        "path": "curriculum/learning_outcomes.json",
+        "exists": true,
+        "size_bytes": 1924
+      },
+      {
+        "path": "curriculum/diagram_plan.json",
+        "exists": true,
+        "size_bytes": 912
+      },
+      {
+        "path": "execution/execution_plan.json",
+        "exists": true,
+        "size_bytes": 1302
+      },
+      {
+        "path": "execution/history.jsonl",
+        "exists": true,
+        "size_bytes": 2588
+      },
+      {
+        "path": "visuals/workspace_package_layout.svg",
+        "exists": true,
+        "size_bytes": 4075
+      },
+      {
+        "path": "visuals/workspace_package_layout.png",
+        "exists": true,
+        "size_bytes": 65331
+      },
+      {
+        "path": "visuals/node_topic_message_flow.svg",
+        "exists": true,
+        "size_bytes": 7641
+      },
+      {
+        "path": "visuals/node_topic_message_flow.png",
+        "exists": true,
+        "size_bytes": 86491
+      },
+      {
+        "path": "visuals/topic_change_same_nodes.svg",
+        "exists": true,
+        "size_bytes": 5667
+      },
+      {
+        "path": "visuals/topic_change_same_nodes.png",
+        "exists": true,
+        "size_bytes": 90547
+      },
+      {
+        "path": "visuals/visual_manifest.json",
+        "exists": true,
+        "size_bytes": 1101
+      },
+      {
+        "path": "recording/storyboard.json",
+        "exists": true,
+        "size_bytes": 3276
+      },
+      {
+        "path": "recording/storyboard.md",
+        "exists": true,
+        "size_bytes": 2746
+      },
+      {
+        "path": "recording/recording_script.md",
+        "exists": true,
+        "size_bytes": 2627
+      }
+    ],
+    "history_steps": {
+      "required": [
+        "build_workspace",
+        "run_smoke_test",
+        "run_topic_change_demo"
+      ],
+      "passed": [
+        "build_workspace",
+        "run_smoke_test",
+        "run_topic_change_demo"
+      ],
+      "ok": true
+    },
+    "log_evidence": {
+      "default_count_reached_20": true,
+      "default_transform_reached_40": true,
+      "default_listener_received_status": true,
+      "changed_topic_count_reached_20": true,
+      "changed_topic_transform_reached_200": true,
+      "changed_topic_listener_received_status": true
+    }
+  }
+}

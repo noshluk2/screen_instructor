@@ -319,6 +319,39 @@ class ScriptChunk:
     target_duration_sec: float
     concept_ids: list[str] = field(default_factory=list)
     voice_style: str = "clear lecture voice"
+    block_type: str = "walkthrough"
+    narration_text_path: str | None = None
+    narration_audio_path: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(slots=True)
+class LectureEditBlock:
+    block_id: str
+    block_type: str
+    source_time: float | None
+    source_start: float | None
+    source_end: float | None
+    output_duration_sec: float
+    hold_frame_id: str | None
+    hold_frame_path: str | None
+    visual_asset_path: str | None
+    visual_source_path: str | None
+    narration_text_path: str
+    narration_audio_path: str
+    resume_source_time: float | None
+    script_chunk_id: str
+    segment_id: str
+    title: str
+    concept_ids: list[str] = field(default_factory=list)
+    event_ids: list[str] = field(default_factory=list)
+    voice_style: str = "clear lecture voice"
+    source_insertion_policy: str | None = None
+    visual_template_key: str | None = None
+    visual_is_generic: bool = False
+    measured_audio_duration_sec: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

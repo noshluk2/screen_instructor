@@ -108,11 +108,13 @@ For each run, inspect these files first:
 
 - `workspace/runs/<run_id>/logs/` for per-stage logs
 - `workspace/runs/<run_id>/components/component_summary.json` for component-level outputs
+- `workspace/runs/<run_id>/timeline/lecture_edit_plan.json` for the edit decision list used by v2 assembly
 - `workspace/runs/<run_id>/script/lecture_ready_transcript.md` for the narration script and inserted explanations
-- `workspace/runs/<run_id>/audio/narration_manifest.json` for voice chunks and voice-generation readiness
+- `workspace/runs/<run_id>/audio/narration_manifest.json` for block voice readiness and generation details
+- `workspace/runs/<run_id>/reports/timing_qa.json` for edit-plan coverage and timing checks
 - `workspace/runs/<run_id>/render/final_lecture.mp4` for the completed video
 
-Assembly uses `audio/narration.wav` when generated narration is available. If not, it preserves the original lecture audio when the source video has audio, and otherwise writes a video-only lecture instead of assuming every recording has audio.
+Assembly now prefers `timeline/lecture_edit_plan.json` when every block has generated audio under `audio/blocks/`. If block audio is not ready yet, it falls back to the legacy behavior: use `audio/narration.wav` when available, preserve original lecture audio when present, or write a video-only lecture.
 
 Developer/debug source extraction commands still exist for experiments, but they are not part of the default `run` or `lecture` path. The default pipeline must infer lecture structure from the screen recording itself.
 

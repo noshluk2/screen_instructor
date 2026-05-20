@@ -1,0 +1,45 @@
+{
+  "lesson_id": "test1_ros2_nodes",
+  "lesson_title": "ROS2 Workspaces, Packages, Nodes, Topics, and Messages",
+  "audience": "beginner",
+  "primary_goal": "Build and run a small ROS2 Python package where nodes communicate through topics using typed messages.",
+  "learning_outcomes": [
+    {
+      "id": "lo_workspace",
+      "concept": "workspace",
+      "outcome": "Explain that a ROS2 workspace is a folder that groups packages and build outputs.",
+      "evidence": ["ros2_ws/src", "colcon build", "install/setup.bash"]
+    },
+    {
+      "id": "lo_package",
+      "concept": "package",
+      "outcome": "Explain that a ROS2 package contains code, metadata, and executable entry points.",
+      "evidence": ["package.xml", "setup.py", "lesson_nodes_py"]
+    },
+    {
+      "id": "lo_nodes",
+      "concept": "nodes",
+      "outcome": "Run multiple ROS2 nodes that each do one job.",
+      "evidence": ["counter_publisher", "number_transformer", "status_announcer", "status_listener"]
+    },
+    {
+      "id": "lo_topics",
+      "concept": "topics",
+      "outcome": "Change topic names and show that nodes communicate through matching topic contracts.",
+      "evidence": ["/lesson/count", "/lesson/doubled", "/lesson/status", "/lesson/raw_temperature", "/lesson/temperature_scaled", "/lesson/temperature_status"]
+    },
+    {
+      "id": "lo_messages",
+      "concept": "messages",
+      "outcome": "Use Int32 and String messages to show typed data moving between nodes.",
+      "evidence": ["std_msgs/msg/Int32", "std_msgs/msg/String"]
+    }
+  ],
+  "success_criteria": [
+    "The workspace builds successfully with colcon.",
+    "The default pipeline publishes count values, transforms them, converts them to text, and receives the text.",
+    "The topic-change demo runs the same code on different topic names.",
+    "Execution logs include at least one transformed integer and one received status message."
+  ]
+}
+
